@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Gunesh Murugesan | Developer Portfolio
 
 A modern, responsive portfolio website built with **React 18**, **Vite**, **Bootstrap 5**, custom **CSS** and JavaScript.
@@ -140,3 +141,6 @@ gunesh-portfolio/
 ## Tech stack
 
 React 18, Vite 5, Bootstrap 5, React Icons, plain CSS (custom properties) and JavaScript (ES modules).
+=======
+# Gunesh-porfolio
+>>>>>>> a2a9343c0f8bcd93dfe8e60a5eb53bdb7b98dbd3
