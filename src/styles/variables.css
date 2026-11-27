@@ -1,0 +1,70 @@
+/* ==========================================================================
+   DESIGN TOKENS
+   Change colours, fonts and radii here to restyle the whole website.
+   Theme: black and red (dark) with a warm white and red light mode.
+   ========================================================================== */
+
+:root {
+  --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'DM Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+
+  --ease: cubic-bezier(0.22, 0.8, 0.3, 1);
+  --section-y: clamp(4.5rem, 9vw, 7.5rem);
+}
+
+/* Dark theme (default): black and red */
+:root,
+:root[data-theme='dark'] {
+  --bg: #0a0a0b;
+  --bg-alt: #111113;
+  --surface: rgba(255, 255, 255, 0.045);
+  --surface-strong: rgba(255, 255, 255, 0.085);
+  --border: rgba(255, 255, 255, 0.1);
+  --text: #f5f2f1;
+  --text-muted: #aaa4a4;
+
+  --accent: #ff3b4e;
+  --accent-2: #b3001b;
+  --accent-warm: #ff6b4a;
+  --grad: linear-gradient(120deg, #e5192d 0%, #a80017 100%);
+  --grad-text: linear-gradient(120deg, #ff6f7d 0%, #ff2d3f 100%);
+  --on-accent: #ffffff;
+  --ember-rgb: 255, 59, 78; /* used by the cursor trail */
+
+  --shadow: 0 18px 50px -18px rgba(0, 0, 0, 0.8);
+  --glow: rgba(255, 45, 63, 0.26);
+  --nav-bg: rgba(18, 18, 20, 0.66);
+  --dot: rgba(255, 255, 255, 0.1);
+  --dot-lit: rgba(255, 59, 78, 0.95);
+  --warn: #ffb84d;
+}
+
+/* Light theme: warm white and red */
+:root[data-theme='light'] {
+  --bg: #faf7f6;
+  --bg-alt: #f1ebea;
+  --surface: rgba(255, 255, 255, 0.75);
+  --surface-strong: rgba(255, 255, 255, 0.96);
+  --border: rgba(20, 12, 13, 0.1);
+  --text: #140c0d;
+  --text-muted: #5e5253;
+
+  --accent: #d1081f;
+  --accent-2: #8f0012;
+  --accent-warm: #e04a1f;
+  --grad: linear-gradient(120deg, #d1081f 0%, #8f0012 100%);
+  --grad-text: linear-gradient(120deg, #d1081f 0%, #8f0012 100%);
+  --on-accent: #ffffff;
+  --ember-rgb: 209, 8, 31;
+
+  --shadow: 0 18px 45px -22px rgba(60, 10, 15, 0.35);
+  --glow: rgba(209, 8, 31, 0.18);
+  --nav-bg: rgba(255, 255, 255, 0.78);
+  --dot: rgba(20, 12, 13, 0.14);
+  --dot-lit: rgba(209, 8, 31, 0.9);
+  --warn: #b45309;
+}
