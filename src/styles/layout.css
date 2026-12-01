@@ -1,0 +1,361 @@
+/* ==========================================================================
+   LAYOUT CHROME: navbar, scroll progress, cursor, back-to-top, footer
+   ========================================================================== */
+
+/* ---------- Scroll progress ---------- */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1100;
+  width: 100%;
+  height: 3px;
+  pointer-events: none;
+}
+.scroll-progress__bar {
+  width: 100%;
+  height: 100%;
+  background: var(--grad);
+  box-shadow: 0 0 12px var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* ---------- Navbar (floating glass pill) ---------- */
+.site-nav {
+  position: fixed;
+  top: 14px;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding-inline: 14px;
+  pointer-events: none;
+}
+.site-nav__bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1080px;
+  margin-inline: auto;
+  padding: 0.55rem 0.6rem 0.55rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--nav-bg);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  pointer-events: auto;
+  transition:
+    box-shadow 0.35s ease,
+    padding 0.35s var(--ease);
+}
+.site-nav.is-scrolled .site-nav__bar {
+  box-shadow: var(--shadow);
+}
+
+.site-nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.site-nav__brand:hover {
+  color: var(--text);
+}
+.site-nav__logo {
+  display: inline-grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 50%;
+  background: var(--grad);
+  color: var(--on-accent);
+  font-size: 0.85rem;
+  letter-spacing: 0;
+}
+.site-nav__brand-text {
+  display: none;
+}
+
+.site-nav__links {
+  display: none;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-nav__link {
+  isolation: isolate;
+  position: relative;
+  display: block;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 0.97rem;
+  font-weight: 500;
+  transition: color 0.25s ease;
+}
+/* Active / hover pill that scales in behind the label */
+.site-nav__link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  transform: scale(0.6);
+  opacity: 0;
+  transition:
+    transform 0.35s var(--ease),
+    opacity 0.25s ease;
+}
+.site-nav__link:hover {
+  color: var(--text);
+}
+.site-nav__link:hover::before {
+  transform: scale(1);
+  opacity: 0.6;
+}
+.site-nav__link.is-active {
+  color: var(--text);
+}
+.site-nav__link.is-active::before {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.site-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.site-nav__burger {
+  display: inline-grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.site-nav__burger:hover {
+  background: var(--surface-strong);
+}
+
+/* Mobile menu panel */
+@media (max-width: 991.98px) {
+  .site-nav__brand-text {
+    display: inline;
+  }
+  .site-nav__links {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--nav-bg);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    backdrop-filter: blur(20px) saturate(160%);
+    box-shadow: var(--shadow);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px) scale(0.98);
+    transform-origin: top center;
+    transition:
+      opacity 0.25s ease,
+      transform 0.3s var(--ease),
+      visibility 0s linear 0.3s;
+  }
+  .site-nav.is-open .site-nav__links {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+  .site-nav__link {
+    padding: 0.8rem 1.1rem;
+    border-radius: var(--radius-sm);
+  }
+  .site-nav__link::before {
+    border-radius: var(--radius-sm);
+  }
+}
+
+@media (min-width: 992px) {
+  .site-nav__links {
+    display: flex;
+  }
+  .site-nav__burger {
+    display: none;
+  }
+  .site-nav__brand-text {
+    display: inline;
+  }
+}
+
+/* ---------- Theme toggle ---------- */
+.theme-toggle {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s var(--ease);
+}
+.theme-toggle:hover {
+  border-color: var(--accent);
+  transform: rotate(12deg);
+}
+.theme-toggle__icon {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  transition:
+    transform 0.5s var(--ease),
+    opacity 0.3s ease;
+}
+.theme-toggle__icon--sun {
+  color: var(--accent-warm);
+}
+.theme-toggle__icon--moon {
+  color: var(--accent);
+}
+/* Show the icon of the theme you will switch TO */
+.theme-toggle.is-dark .theme-toggle__icon--moon {
+  opacity: 0;
+  transform: translateY(140%) rotate(-90deg);
+}
+.theme-toggle.is-light .theme-toggle__icon--sun {
+  opacity: 0;
+  transform: translateY(-140%) rotate(90deg);
+}
+
+/* ---------- Custom cursor: ember trail + circle core ---------- */
+.cursor-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  pointer-events: none;
+}
+.cursor-core {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 3001;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.cursor-core::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 14px var(--accent);
+  transition:
+    transform 0.35s var(--ease),
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.cursor-visible .cursor-core {
+  opacity: 1;
+}
+/* Over links and buttons the circle grows into a larger, lighter ring */
+.cursor-hover .cursor-core::after {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  box-shadow: 0 0 22px var(--glow);
+  transform: scale(2.6);
+}
+.cursor-down .cursor-core::after {
+  transform: scale(0.6);
+}
+
+/* Hide the native pointer only when the custom one is active (text fields keep theirs) */
+.custom-cursor,
+.custom-cursor a,
+.custom-cursor button,
+.custom-cursor label,
+.custom-cursor [data-cursor] {
+  cursor: none;
+}
+.custom-cursor input,
+.custom-cursor textarea {
+  cursor: text;
+}
+
+/* ---------- Back to top ---------- */
+.back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 900;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--grad);
+  color: var(--on-accent);
+  box-shadow: 0 14px 30px -10px var(--accent);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px) scale(0.9);
+  transition:
+    opacity 0.3s ease,
+    transform 0.35s var(--ease),
+    visibility 0s linear 0.35s;
+}
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+.back-to-top:hover {
+  transform: translateY(-4px);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  padding-block: 2rem;
+  border-top: 1px solid var(--border);
+}
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.site-footer__text {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
